@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=LinuxHardwareMonitor
+GenericName=Hardware Monitor
+GenericName[ru]=Монитор оборудования
+Comment=Temperatures, clocks, load and other hardware sensors
+Comment[ru]=Температуры, частоты, загрузка и другие датчики оборудования
+Exec=lhm
+Icon=io.github.coinman_dev.LHM
+Terminal=false
+Categories=System;Monitor;
+Keywords=sensors;temperature;cpu;gpu;fan;gadget;
+Keywords[ru]=датчики;температура;процессор;видеокарта;гаджет;
+StartupNotify=true
+StartupWMClass=io.github.coinman_dev.LHM

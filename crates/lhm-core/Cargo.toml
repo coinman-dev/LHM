@@ -1,0 +1,12 @@
+[package]
+name = "lhm-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Hardware sensor collection for LinuxHardwareMonitor (sysfs, procfs, NVML)"
+
+[dependencies]
+nvml-wrapper = "0.13"
+serde = { version = "1", features = ["derive"] }
+rustix = { version = "1", features = ["fs"] }

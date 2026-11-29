@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LinuxHardwareMonitor</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 sans-serif; margin: 1.5rem auto; max-width: 46rem; padding: 0 1rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: .1rem .5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.hardware td { font-weight: bold; padding-top: .8rem; }
+  tr.type td { opacity: .65; }
+  tr.sensor td:first-child { padding-left: 1.6rem; }
+</style>
+<h1>LinuxHardwareMonitor</h1>
+<table>
+  <thead><tr><th>Sensor<th>Value<th>Min<th>Max</tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+  const rows = document.getElementById("rows");
+  function row(kind, cells) {
+    const tr = document.createElement("tr");
+    tr.className = kind;
+    for (const text of cells) tr.insertCell().textContent = text ?? "";
+    return tr;
+  }
+  async function refresh() {
+    try {
+      const data = await (await fetch("data.json")).json();
+      const out = [];
+      for (const hw of data.hardware ?? []) {
+        out.push(row("hardware", [hw.name, "", "", ""]));
+        let type = null;
+        for (const s of hw.sensors.toSorted((a, b) => a.type.localeCompare(b.type))) {
+          if (s.type !== type) out.push(row("type", [type = s.type, "", "", ""]));
+          out.push(row("sensor", [s.name, s.value, s.min, s.max]));
+        }
+      }
+      rows.replaceChildren(...out);
+    } catch (e) { console.error(e); }
+    setTimeout(refresh, 1000);
+  }
+  refresh();
+</script>
