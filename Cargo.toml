@@ -5,8 +5,9 @@ members = ["crates/lhm-core", "crates/lhm"]
 [workspace.package]
 version = "0.2.0-beta"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.95"
 license = "MIT"
+publish = false
 description = "LinuxHardwareMonitor — desktop hardware sensors gadget for Linux"
 
 [profile.release]

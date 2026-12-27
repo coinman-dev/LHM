@@ -20,6 +20,7 @@ install -Dm0644 "packaging/$APP.desktop" "$STAGE/usr/share/applications/$APP.des
 install -Dm0644 "packaging/$APP.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/$APP.svg"
 install -Dm0644 README.md "$STAGE/usr/share/doc/lhm/README.md"
 install -Dm0644 LICENSE "$STAGE/usr/share/doc/lhm/copyright"
+install -Dm0644 THIRD-PARTY-NOTICES.txt "$STAGE/usr/share/doc/lhm/THIRD-PARTY-NOTICES.txt"
 
 # Newest glibc symbol version the binary uses.
 GLIBC=$(objdump -T target/release/lhm | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -Vu | tail -1)
