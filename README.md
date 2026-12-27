@@ -170,6 +170,7 @@ the oldest system it should run on.
 | `crates/lhm-core` | reading the sensors, without any interface |
 | `crates/lhm` | the program: background process, gadget, tray, main window, log, web page |
 | `packaging` | menu entry, icon and the script that builds the package |
+| `scripts` | `clean-artifacts.sh`: removes build results or makes a light source archive |
 
 `THIRD-PARTY-NOTICES.txt` is generated with
 [cargo-about](https://github.com/EmbarkStudios/cargo-about) after the

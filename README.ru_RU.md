@@ -173,6 +173,7 @@ sudo apt install ./target/lhm_*_amd64.deb
 | `crates/lhm-core` | чтение датчиков, без интерфейса |
 | `crates/lhm` | программа: фоновый процесс, гаджет, трей, главное окно, журнал, веб-страница |
 | `packaging` | пункт меню, значок и скрипт сборки пакета |
+| `scripts` | `clean-artifacts.sh`: удаляет результаты сборки или собирает лёгкий архив исходников |
 
 `THIRD-PARTY-NOTICES.txt` создаётся программой
 [cargo-about](https://github.com/EmbarkStudios/cargo-about) после изменения
